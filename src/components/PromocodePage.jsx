@@ -87,34 +87,59 @@ const PromocodePage = ({ setShowPromocodePage, setAppliedPromocode, couponContex
 
     const [promocodeList, setPromocodeList] = useState([]);
 
-    // Search for promo code
+    const [searchError, setSearchError] = useState('');
+
+    const toListing = (coupon) => ({
+        id: coupon.id,
+        offerTag: coupon.discountType === 'percentage' ? `${coupon.discountValue}% OFF` : `₹${coupon.discountValue} OFF`,
+        promocode: coupon.code,
+        descripton: coupon.description,
+        discountAmount: coupon.discountType === 'percentage' ? `${coupon.discountValue}%` : `₹${coupon.discountValue}`,
+        discountType: coupon.discountType,
+        discountValue: parseFloat(coupon.discountValue),
+        isApplicable: true,
+        couponData: coupon,
+    });
+
+    // Search for promo code: the listed codes first, then the server, which also
+    // knows codes meant only for this rider and says why a code doesn't apply.
     const searchPromoCode = async (code) => {
         if (!code.trim()) {
             setSearchResult(null);
             setHasError(false);
+            setSearchError('');
             return;
         }
 
         setSearchLoading(true);
         setHasError(false);
+        setSearchError('');
 
         try {
-            // Search through available coupons
-            const foundCoupon = promocodeList.find(coupon => 
+            const foundCoupon = promocodeList.find(coupon =>
                 coupon.promocode.toLowerCase() === code.toLowerCase()
             );
-
             if (foundCoupon) {
                 setSearchResult(foundCoupon);
-                setHasError(false);
+                return;
+            }
+            const context = couponContext
+                ? `&couponContext=${encodeURIComponent(JSON.stringify(couponContext))}`
+                : '';
+            const response = await getAPI(`/vehicle-plan/check-coupon?code=${encodeURIComponent(code.trim())}${context}`);
+            const data = response?.data;
+            if (data?.valid && data.coupon) {
+                setSearchResult(toListing(data.coupon));
             } else {
                 setSearchResult(null);
                 setHasError(true);
+                setSearchError(data?.reason || "This code isn't valid");
             }
         } catch (error) {
             console.error('Error searching promo code:', error);
             setSearchResult(null);
             setHasError(true);
+            setSearchError("Couldn't check this code. Try again.");
         } finally {
             setSearchLoading(false);
         }
@@ -217,7 +242,7 @@ const PromocodePage = ({ setShowPromocodePage, setAppliedPromocode, couponContex
                                 <p className="mt-[6px] text-[12px] text-[#3A3A3A]">Searching...</p>
                             )}
                             {hasError && !searchLoading && (
-                                <p className="mt-[6px] text-[12px] text-[#BE4907]">Coupon Not Found!</p>
+                                <p className="mt-[6px] text-[12px] text-[#BE4907]">{searchError || "This code isn't valid"}</p>
                             )}
                             {searchResult && !searchLoading && (
                                 <p className="mt-[6px] text-[12px] text-[#22C55E]">Coupon Found!</p>

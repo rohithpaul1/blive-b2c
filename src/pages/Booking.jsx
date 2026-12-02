@@ -109,31 +109,18 @@ const Booking = () => {
     Number(selectedProduct?.subscriptionDuration ?? subscriptionDuration) || 1
   );
 
-  // First-booking detection — the one-time onboarding fee applies to new users only.
-  const [isNewUser, setIsNewUser] = useState(false);
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        if (!userData?.id) return;
-        const res = await getAPI(`/vehicle-plan/check-new-user?userId=${userData.id}`);
-        if (active && res?.success && res?.data) setIsNewUser(Boolean(res.data.newUser));
-      } catch {
-        /* non-fatal: default to not charging the onboarding fee */
-      }
-    })();
-    return () => { active = false; };
-  }, [userData?.id]);
-
-  // Extra-km rate (informational) + one-time onboarding fee. Read from the pricing
+  // Extra-km rate (informational) + per-booking onboarding fee. Read from the pricing
   // breakdown when the backend provides it, else from the vehicle model / plan.
   const _pb = selectedProduct?.calculationData?.payment_breakdown || {};
   const _model = selectedProduct?.model || selectedProduct?.vehicleModel || {};
   const _plan = selectedProduct?.plan || {};
   const includedKmPerDay = _pb.included_km_per_day ?? _model.perDayKmLimit ?? null;
   const extraKmCharge = _pb.extra_km_charge ?? _model.perKmCharge ?? null;
+  // Onboarding fee: charged on every booking. When the backend quote includes it
+  // (onboarding_fee_included) it is already inside subtotal / final_amount.
   const onboardingFee = Number(_pb.onboarding_fee ?? _plan.onboardingFee ?? 0) || 0;
-  const showOnboardingFee = isNewUser && onboardingFee > 0;
+  const onboardingInQuote = Boolean(_pb.onboarding_fee_included);
+  const showOnboardingFee = onboardingFee > 0;
 
   // Opening wallet balance requirement (a gate, not a charge added to the total).
   // The rider must hold at least this balance to start; if short, they must top
@@ -229,7 +216,7 @@ const Booking = () => {
 
 
   const calculateTotal = () => {
-    const oneTime = showOnboardingFee ? onboardingFee : 0;
+    const oneTime = showOnboardingFee && !onboardingInQuote ? onboardingFee : 0;
     // If we have dynamic calculation data, use it
     if (selectedProduct?.calculationData?.payment_breakdown) {
       const breakdown = selectedProduct.calculationData.payment_breakdown;
@@ -260,7 +247,7 @@ const Booking = () => {
   const formattedCouponSavings = () =>
     couponSavings().toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
-  // Extra-km (informational, billed on return) + one-time onboarding fee lines,
+  // Extra-km (informational, billed on return) + onboarding fee lines,
   // shared across the subscription / one-off / fallback price breakdowns.
   const renderExtraCharges = () => (
     <>
@@ -279,7 +266,7 @@ const Booking = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-x-[4px]">
             <p className="text-[14px] text-[#3A3A3A]">Onboarding fee</p>
-            <span className="text-[12px] text-[#717171]">one-time</span>
+            <span className="text-[12px] text-[#717171]">per booking</span>
           </div>
           <p className="text-[#3A3A3A] text-[14px] font-medium">
             ₹{formattedAmount(onboardingFee)}
@@ -826,7 +813,7 @@ const Booking = () => {
 
         if (appliedPromocode?.couponId && !response.data.applied_coupon) {
           setAppliedPromocode(null);
-          toast.error("This coupon is not valid for the updated booking");
+          toast.error(response.data.coupon_error || "This coupon is not valid for the updated booking");
           return;
         }
 
@@ -935,7 +922,7 @@ const Booking = () => {
 
         if (appliedPromocode?.couponId && !response.data.applied_coupon) {
           setAppliedPromocode(null);
-          toast.error("This coupon is not valid for this booking");
+          toast.error(response.data.coupon_error || "This coupon is not valid for this booking");
           return;
         }
 
@@ -1460,7 +1447,7 @@ const Booking = () => {
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-x-[4px]">
                                 <p className="text-[14px] text-[#3A3A3A]">Onboarding fee</p>
-                                <span className="text-[12px] text-[#717171]">one-time</span>
+                                <span className="text-[12px] text-[#717171]">per booking</span>
                               </div>
                               <p className="text-[14px] font-medium text-[#3A3A3A]">
                                 ₹{formattedAmount(onboardingFee)}
