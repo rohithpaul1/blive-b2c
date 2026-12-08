@@ -8,6 +8,7 @@ import {
   Clock3,
   Download,
   ShieldCheck,
+  Siren,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +16,8 @@ import Login from "../components/Login";
 import Loader from "../components/Loader";
 import { useUser } from "../contexts/UserContext";
 import Navbar from "../sections/Navbar";
+import ChallanSheet from "../components/ChallanSheet";
+import { challanDebits, challanDue, challanTransactions, riderChallans } from "../lib/challanDemo";
 
 // Wallet: one balance, the deposit in plain words, one action, and a short
 // activity list. Dues only appear when something is actually owed.
@@ -53,6 +56,8 @@ const transactionLabel = {
   wallet_refund: "Refund credited",
   wallet_adjustment: "Balance adjustment",
   deposit: "Security deposit",
+  challan: "Traffic challan",
+  challan_fee: "Challan processing fee",
 };
 
 const PRESETS = [500, 1000, 2000];
@@ -71,6 +76,20 @@ const Wallet = () => {
   const [justAdded, setJustAdded] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const [openId, setOpenId] = useState(undefined); // undefined = newest row open
+  const [challanId, setChallanId] = useState(null);
+  const [disputes, setDisputes] = useState({});
+
+  // RC challans (demo until b2c/wallet:summary returns challan lines).
+  const challans = useMemo(
+    () =>
+      wallet
+        ? riderChallans({
+            bookingNumber: wallet.activeSubscription?.bookingNumber,
+            available: wallet.availableBalance,
+          })
+        : [],
+    [wallet],
+  );
 
   const chosenAmount = useMemo(
     () => Number(customAmount || amount || 0),
@@ -106,7 +125,13 @@ const Wallet = () => {
   const sub = wallet?.activeSubscription;
   const needed = sub?.amountNeeded > 0 ? sub.amountNeeded : 0;
   const outstanding = Number(finance?.summary?.outstanding || 0);
-  const transactions = finance?.transactions ?? [];
+  const transactions = [...(finance?.transactions ?? []), ...challanTransactions(challans)].sort(
+    (a, b) => Number(b.createdAtMs || 0) - Number(a.createdAtMs || 0),
+  );
+  const displayBalance = Number(wallet?.availableBalance || 0) - challanDebits(challans);
+  const dueOnChallans = challanDue(challans);
+  const latestChallan = challans[0];
+  const openChallan = challans.find((c) => c.id === challanId) || null;
   const receipts = finance?.receipts ?? [];
   const visibleTx = showAll ? transactions : transactions.slice(0, PREVIEW_ROWS);
   const receiptByBooking = new Map(receipts.map((r) => [r.bookingNumber, r]));
@@ -124,6 +149,43 @@ const Wallet = () => {
           </div>
         ) : (
           <div className="flex flex-col gap-5">
+            {/* Traffic challan: what the rider's push notification links to */}
+            {latestChallan && (
+              <div className="flex flex-col gap-3 rounded-2xl border border-[#f3c6bd] bg-[#fdf0ed] p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fadbd3] text-[#a3361e]">
+                  <Siren size={20} aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-[#6e1f0f]">
+                    Traffic challan: {rupees(latestChallan.fine + latestChallan.fee - latestChallan.due)} taken from your wallet
+                  </p>
+                  <p className="mt-0.5 text-sm text-[#8a3a28]">
+                    {latestChallan.offence} at {latestChallan.location} on {readableDate(latestChallan.violationAtMs)}.
+                    {dueOnChallans > 0 ? ` ${rupees(dueOnChallans)} is still due.` : ""}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setChallanId(latestChallan.id)}
+                    className="min-h-11 rounded-xl border border-[#e3a99b] bg-white px-4 text-sm font-semibold text-[#6e1f0f] hover:bg-[#fff8f6]"
+                  >
+                    View proof
+                  </button>
+                  {dueOnChallans > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => topUp(dueOnChallans)}
+                      disabled={adding}
+                      className="min-h-11 rounded-xl bg-[#a3361e] px-4 text-sm font-semibold text-white hover:bg-[#8a2b17] disabled:opacity-50"
+                    >
+                      Add {rupees(dueOnChallans)}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Dues: only when something is owed */}
             {needed > 0 && (
               <div className="flex flex-col gap-3 rounded-2xl border border-[#f6d7a8] bg-[#fff4e5] p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
@@ -168,7 +230,7 @@ const Wallet = () => {
                 <section className="rounded-3xl bg-[#231552] p-6 text-white sm:p-10">
                   <p className="text-sm font-medium text-[#cfc8ec] sm:text-[15px]">Available to use</p>
                   <p className="mt-2 text-[44px] font-bold leading-none tracking-[-0.03em] sm:text-[64px]">
-                    {rupees(wallet.availableBalance)}
+                    {displayBalance < 0 ? `−${rupees(Math.abs(displayBalance))}` : rupees(displayBalance)}
                   </p>
                   <p className="mt-3 text-sm leading-6 text-[#cfc8ec] sm:text-[15px]">
                     {sub
@@ -211,7 +273,7 @@ const Wallet = () => {
                         const incoming = t.direction === "in";
                         const hold = isHold(t);
                         const receipt = t.bookingNumber ? receiptByBooking.get(t.bookingNumber) : null;
-                        const open = openId === undefined ? i === 0 : openId === t.id;
+                        const open = !t.challanId && (openId === undefined ? i === 0 : openId === t.id);
                         const details = [
                           ["Receipt no.", receipt?.number || `RCPT-${String(t.id).slice(-8).toUpperCase()}`],
                           ["Date", readableDate(t.createdAtMs, true)],
@@ -226,7 +288,7 @@ const Wallet = () => {
                             <button
                               type="button"
                               aria-expanded={open}
-                              onClick={() => setOpenId(open ? null : t.id)}
+                              onClick={() => (t.challanId ? setChallanId(t.challanId) : setOpenId(open ? null : t.id))}
                               className="flex w-full items-center gap-3.5 py-3.5 text-left"
                             >
                               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${incoming && !hold ? "bg-[#e6f4ec] text-[#1f7a4a]" : "bg-[#f1f0f4] text-[#5d5870]"}`}>
@@ -234,7 +296,10 @@ const Wallet = () => {
                               </span>
                               <span className="min-w-0 flex-1">
                                 <span className="block truncate text-[15px] font-semibold">{transactionLabel[t.type] || t.note || "Wallet activity"}</span>
-                                <span className="mt-0.5 block text-[13px] text-[#5d5870]">{readableDate(t.createdAtMs)}</span>
+                                <span className="mt-0.5 block text-[13px] text-[#5d5870]">
+                                  {readableDate(t.createdAtMs)}
+                                  {t.challanId && (disputes[t.challanId] ? " · Dispute sent" : " · Tap to see proof")}
+                                </span>
                               </span>
                               <span className={`text-[15px] font-semibold ${incoming && !hold ? "text-[#1f7a4a]" : "text-[#1b1530]"}`}>
                                 {incoming && !hold ? "+" : ""}{rupees(t.amount)}
@@ -336,6 +401,13 @@ const Wallet = () => {
           </div>
         )}
       </main>
+      <ChallanSheet
+        challan={openChallan}
+        disputed={openChallan ? !!disputes[openChallan.id] : false}
+        onDispute={(id, d) => setDisputes((prev) => ({ ...prev, [id]: d }))}
+        onClose={() => setChallanId(null)}
+        onPayDue={(amt) => { setChallanId(null); topUp(amt); }}
+      />
     </div>
   );
 };
