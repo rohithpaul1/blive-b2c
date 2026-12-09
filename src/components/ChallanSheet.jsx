@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { Camera, MapPin, X } from "lucide-react";
+import { MapPin, X } from "lucide-react";
 
-// Rider-side challan detail: proof, where/when and what was charged.
+// Rider-side challan detail: where/when, the vehicle and what was charged.
 // Opens from a challan entry in Wallet → Recent activity.
 
 const rupees = (value) =>
@@ -40,23 +40,10 @@ export default function ChallanSheet({ challan, onClose, onPayDue }) {
         </div>
 
         <>
-            <div
-              className="relative mt-4 h-[170px] overflow-hidden rounded-2xl border border-[#ecebf0]"
-              style={{ background: "repeating-linear-gradient(135deg,#f1edff 0 10px,#f9f7ff 10px 20px)" }}
-              role="img"
-              aria-label={`Challan photo of ${challan.registrationNo}`}
-            >
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#3b2380]">
-                <Camera size={13} aria-hidden="true" /> Traffic camera photo
-              </span>
-              <span className="absolute bottom-3 left-3 rounded-md border-2 border-[#1b1530] bg-white px-2 py-0.5 font-mono text-sm font-bold tracking-wider">
-                {challan.registrationNo}
-              </span>
-            </div>
-
             <dl className="mt-4 flex flex-col gap-2.5 text-[14px]">
               <div className="flex justify-between gap-4"><dt className="text-[#5d5870]">When</dt><dd className="text-right font-semibold">{when(challan.violationAtMs)}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-[#5d5870]">Where</dt><dd className="flex items-center gap-1 text-right font-semibold"><MapPin size={14} aria-hidden="true" />{challan.location}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-[#5d5870]">Vehicle</dt><dd className="text-right font-semibold">{challan.registrationNo}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-[#5d5870]">Challan no.</dt><dd className="text-right font-semibold">{challan.challanNo}</dd></div>
               {challan.bookingNumber && <div className="flex justify-between gap-4"><dt className="text-[#5d5870]">Your booking</dt><dd className="text-right font-semibold">{challan.bookingNumber}</dd></div>}
             </dl>

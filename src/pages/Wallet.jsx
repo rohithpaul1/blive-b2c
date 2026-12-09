@@ -80,7 +80,8 @@ const Wallet = () => {
   // RC challans (demo until b2c/wallet:summary returns challan lines).
   const challans = useMemo(
     () =>
-      wallet
+      // Only subscription riders have challans debited from the wallet.
+      wallet?.activeSubscription
         ? riderChallans({
             bookingNumber: wallet.activeSubscription?.bookingNumber,
             available: wallet.availableBalance,
@@ -168,7 +169,7 @@ const Wallet = () => {
                     onClick={() => setChallanId(latestChallan.id)}
                     className="min-h-11 rounded-xl border border-[#e3a99b] bg-white px-4 text-sm font-semibold text-[#6e1f0f] hover:bg-[#fff8f6]"
                   >
-                    View proof
+                    View details
                   </button>
                   {dueOnChallans > 0 && (
                     <button
@@ -296,7 +297,7 @@ const Wallet = () => {
                                 <span className="block truncate text-[15px] font-semibold">{transactionLabel[t.type] || t.note || "Wallet activity"}</span>
                                 <span className="mt-0.5 block text-[13px] text-[#5d5870]">
                                   {readableDate(t.createdAtMs)}
-                                  {t.challanId && " · Tap to see proof"}
+                                  {t.challanId && " · Debited from wallet"}
                                 </span>
                               </span>
                               <span className={`text-[15px] font-semibold ${incoming && !hold ? "text-[#1f7a4a]" : "text-[#1b1530]"}`}>
