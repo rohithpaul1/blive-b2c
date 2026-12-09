@@ -87,8 +87,8 @@ const Wallet = () => {
       // ?challanPreview=1 shows the demo on any account (for spec screenshots).
       wallet?.activeSubscription || CHALLAN_PREVIEW
         ? riderChallans({
-            bookingNumber: wallet.activeSubscription?.bookingNumber,
-            available: wallet.availableBalance,
+            bookingNumber: wallet?.activeSubscription?.bookingNumber,
+            available: wallet?.availableBalance,
           })
         : [],
     [wallet],
