@@ -17,7 +17,10 @@ import Loader from "../components/Loader";
 import { useUser } from "../contexts/UserContext";
 import Navbar from "../sections/Navbar";
 import ChallanSheet from "../components/ChallanSheet";
-import { challanDebits, challanDue, challanTransactions, riderChallans } from "../lib/challanDemo";
+import { CHALLAN_DEMO, challanDebits, challanDue, challanTransactions, riderChallans } from "../lib/challanDemo";
+
+const CHALLAN_PREVIEW =
+  CHALLAN_DEMO && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("challanPreview") === "1";
 
 // Wallet: one balance, the deposit in plain words, one action, and a short
 // activity list. Dues only appear when something is actually owed.
@@ -81,7 +84,8 @@ const Wallet = () => {
   const challans = useMemo(
     () =>
       // Only subscription riders have challans debited from the wallet.
-      wallet?.activeSubscription
+      // ?challanPreview=1 shows the demo on any account (for spec screenshots).
+      wallet?.activeSubscription || CHALLAN_PREVIEW
         ? riderChallans({
             bookingNumber: wallet.activeSubscription?.bookingNumber,
             available: wallet.availableBalance,
