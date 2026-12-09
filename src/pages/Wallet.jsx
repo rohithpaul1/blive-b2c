@@ -57,7 +57,6 @@ const transactionLabel = {
   wallet_adjustment: "Balance adjustment",
   deposit: "Security deposit",
   challan: "Traffic challan",
-  challan_fee: "Challan processing fee",
 };
 
 const PRESETS = [500, 1000, 2000];
@@ -156,7 +155,7 @@ const Wallet = () => {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-[#6e1f0f]">
-                    Traffic challan: {rupees(latestChallan.fine + latestChallan.fee - latestChallan.due)} taken from your wallet
+                    Traffic challan: {rupees(latestChallan.fine - latestChallan.due)} taken from your wallet
                   </p>
                   <p className="mt-0.5 text-sm text-[#8a3a28]">
                     {latestChallan.offence} at {latestChallan.location} on {readableDate(latestChallan.violationAtMs)}.

@@ -18,7 +18,7 @@ export default function ChallanSheet({ challan, onClose, onPayDue }) {
   }, [onClose]);
 
   if (!challan) return null;
-  const total = challan.fine + challan.fee;
+  const total = challan.fine;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/45 sm:items-center" onClick={onClose}>
@@ -63,7 +63,6 @@ export default function ChallanSheet({ challan, onClose, onPayDue }) {
 
             <div className="mt-4 rounded-2xl bg-[#f8f7fa] p-4 text-[14px]">
               <div className="flex justify-between"><span className="text-[#5d5870]">Fine</span><span className="font-semibold">{rupees(challan.fine)}</span></div>
-              <div className="mt-2 flex justify-between"><span className="text-[#5d5870]">Processing fee</span><span className="font-semibold">{rupees(challan.fee)}</span></div>
               <div className="mt-2 flex justify-between border-t border-[#ecebf0] pt-2"><span className="font-semibold">Taken from your wallet</span><span className="font-bold">{rupees(total - (challan.due || 0))}</span></div>
               {challan.due > 0 && (
                 <div className="mt-2 flex justify-between text-[#a3361e]"><span className="font-semibold">Still due</span><span className="font-bold">{rupees(challan.due)}</span></div>

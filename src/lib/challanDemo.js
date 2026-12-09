@@ -9,8 +9,8 @@ const DAY = 24 * HOUR;
 
 /**
  * Two challans on the rider's current vehicle:
- *  1. Red signal: ₹500 + ₹50 fee, fully debited from the wallet.
- *  2. Over-speeding: ₹1,000 + ₹50 fee. If the wallet can't cover a debit,
+ *  1. Red signal: ₹500 fine, debited from the wallet.
+ *  2. Over-speeding: ₹1,000 fine. If the wallet can't cover a debit,
  *     the rest is due (it's in collections on the franchise side).
  */
 export function riderChallans({ vehicleNumber, bookingNumber, available = 0, now = Date.now() } = {}) {
@@ -26,7 +26,6 @@ export function riderChallans({ vehicleNumber, bookingNumber, available = 0, now
     violationAtMs: now - 6 * DAY - 5 * HOUR,
     chargedAtMs: now - 4 * DAY,
     fine: 500,
-    fee: 50,
   };
   const second = {
     id: "rider-ch-2",
@@ -38,29 +37,27 @@ export function riderChallans({ vehicleNumber, bookingNumber, available = 0, now
     violationAtMs: now - 2 * DAY - 9 * HOUR,
     chargedAtMs: now - 1 * DAY,
     fine: 1000,
-    fee: 50,
   };
   // Wallet effect, oldest first: each debit can take the balance below zero;
   // whatever goes below zero is due (in collections on the franchise side).
   let balance = Number(available) || 0;
   let dueSoFar = 0;
   const settled = [first, second].map((c) => {
-    balance -= c.fine + c.fee;
+    balance -= c.fine;
     const owed = Math.max(0, -balance);
-    const due = Math.min(c.fine + c.fee, owed - dueSoFar);
+    const due = Math.min(c.fine, owed - dueSoFar);
     dueSoFar += due;
     return { ...c, due };
   });
   return settled.reverse();
 }
 
-/** Ledger lines for Recent activity: fine and fee are separate entries. */
+/** Ledger lines for Recent activity: one entry per challan. */
 export function challanTransactions(challans) {
-  return challans.flatMap((c) => [
-    { id: `${c.id}-fine`, type: "challan", direction: "out", amount: c.fine, createdAtMs: c.chargedAtMs, challanId: c.id },
-    { id: `${c.id}-fee`, type: "challan_fee", direction: "out", amount: c.fee, createdAtMs: c.chargedAtMs + 1, challanId: c.id },
-  ]);
+  return challans.map((c) => ({
+    id: `${c.id}-fine`, type: "challan", direction: "out", amount: c.fine, createdAtMs: c.chargedAtMs, challanId: c.id,
+  }));
 }
 
-export const challanDebits = (challans) => challans.reduce((s, c) => s + c.fine + c.fee, 0);
+export const challanDebits = (challans) => challans.reduce((s, c) => s + c.fine, 0);
 export const challanDue = (challans) => challans.reduce((s, c) => s + (c.due || 0), 0);
