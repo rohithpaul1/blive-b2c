@@ -65,6 +65,23 @@ export async function resolveConvex(method, path, data) {
     });
     return { handled: true, result: ok(catalog.coupons) };
   }
+  if (method === "GET" && p === "/vehicle-plan/offers") {
+    // Offers drawer: available codes (with the saving) and locked ones.
+    const rawContext = queryParams.get("couponContext");
+    let input;
+    try {
+      input = rawContext ? JSON.parse(rawContext) : undefined;
+    } catch {
+      input = undefined;
+    }
+    const catalog = await client.query("b2c/booking:couponCatalog", {
+      input: serializable(input),
+    });
+    return {
+      handled: true,
+      result: ok({ coupons: catalog.coupons ?? [], locked: catalog.locked ?? [] }),
+    };
+  }
   if (method === "GET" && p === "/vehicle-plan/check-coupon") {
     // A typed code: same rules as checkout, with the reason when it doesn't apply.
     const rawContext = queryParams.get("couponContext");

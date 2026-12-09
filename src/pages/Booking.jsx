@@ -8,7 +8,7 @@ import { SearchBarContext } from "../contexts/SearchBarContext";
 import OTPPanel from "../components/OTPPanel";
 import { isValidAadharNumber } from "../utils/validators";
 import toast from "react-hot-toast";
-import PromocodePage from "../components/PromocodePage";
+import OffersDrawer from "../components/OffersDrawer";
 import WhatToExpect from "../components/WhatToExpect";
 import CancellationBar from "../components/CancellationBar";
 import DateChangeModal from "../components/DateChangeModal";
@@ -247,32 +247,9 @@ const Booking = () => {
   const formattedCouponSavings = () =>
     couponSavings().toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
-  // Extra-km (informational, billed on return) + onboarding fee lines,
-  // shared across the subscription / one-off / fallback price breakdowns.
+  // Opening wallet balance line (when the plan requires one).
   const renderExtraCharges = () => (
     <>
-      {extraKmCharge != null && Number(extraKmCharge) > 0 && (
-        <div className="flex items-start justify-between">
-          <p className="text-[14px] text-[#3A3A3A]">Extra kilometres</p>
-          <p className="text-[14px] font-medium text-[#3A3A3A] text-right">
-            ₹{formattedAmount(extraKmCharge)}/km
-            <span className="block text-[12px] font-normal text-[#717171]">
-              {includedKmPerDay ? `beyond ${includedKmPerDay} km/day · ` : ""}billed on return
-            </span>
-          </p>
-        </div>
-      )}
-      {showOnboardingFee && (
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-x-[4px]">
-            <p className="text-[14px] text-[#3A3A3A]">Onboarding fee</p>
-            <span className="text-[12px] text-[#717171]">per booking</span>
-          </div>
-          <p className="text-[#3A3A3A] text-[14px] font-medium">
-            ₹{formattedAmount(onboardingFee)}
-          </p>
-        </div>
-      )}
       {showOpeningWallet && (
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-x-[4px]">
@@ -1098,9 +1075,9 @@ const Booking = () => {
         </div>
       )}
       {showPromocodePage && (
-        <div className="fixed z-50 w-screen h-screen top-0 left-0 bg-black/50 flex items-center justify-center">
-          <PromocodePage
-            setShowPromocodePage={setShowPromocodePage}
+          <OffersDrawer
+            onClose={() => setShowPromocodePage(false)}
+            appliedCode={appliedPromocode?.promocode ?? null}
             setAppliedPromocode={setAppliedPromocode}
             couponContext={{
               vehicleModelId: selectedProduct?.id,
@@ -1116,7 +1093,6 @@ const Booking = () => {
               durationUnits: isSubscription ? commitmentDuration : undefined,
             }}
           />
-        </div>
       )}
       <TermsAndConditionsModal
         isOpen={showTermsModal}
@@ -1436,7 +1412,7 @@ const Booking = () => {
                           {couponSavings() > 0 && (
                             <div className="flex items-center justify-between">
                               <p className="text-[14px] text-[#1ca05a]">
-                                Coupon {appliedPromocode?.promocode ?? ""} · first {subUnit || "cycle"} credit
+                                Discount ({appliedPromocode?.promocode ?? ""}) · first {subUnit || "cycle"} credit
                               </p>
                               <p className="text-[14px] font-medium text-[#1ca05a]">
                                 − ₹{formattedCouponSavings()}
@@ -1457,118 +1433,57 @@ const Booking = () => {
                         </>
                       ) : selectedProduct?.calculationData?.payment_breakdown ? (
                         <>
-                          <div className="flex items-center justify-between">
-                            <p className="text-[14px] text-[#3A3A3A]">
-                              Rental, {selectedProduct.calculationData.payment_breakdown.duration}{" "}
-                              {Number(selectedProduct.calculationData.payment_breakdown.duration) === 1 ? "day" : "days"}
-                            </p>
-                            <p className="text-[#3A3A3A] text-[14px] font-medium">
-                              ₹
-                              {
-                                selectedProduct.calculationData
-                                  .payment_breakdown.total_rental
-                              }
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-x-[4px]">
-                              <p className="text-[14px] text-[#3A3A3A]">
-                                Security Deposit
-                              </p>
-                              <img
-                                className="w-[16px] h-[16px] cursor-pointer"
-                                src="/images/Info.png"
-                                alt="Info Icon"
-                              />
-                            </div>
-                            <p className="text-[#3A3A3A] text-[14px] font-medium">
-                              ₹
-                              {
-                                selectedProduct.calculationData
-                                  .payment_breakdown.security_deposit
-                              }
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <p className="text-[14px] text-[#3A3A3A]">
-                              Subtotal
-                            </p>
-                            <p className="text-[#3A3A3A] text-[14px] font-medium">
-                              ₹
-                              {
-                                selectedProduct.calculationData
-                                  .payment_breakdown.subtotal
-                              }
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-x-[4px]">
-                              <p className="text-[14px] text-[#3A3A3A]">
-                                GST (
-                                {
-                                  selectedProduct.calculationData
-                                    .payment_breakdown.gst_percentage
-                                }
-                                %)
-                              </p>
-                              <img
-                                className="w-[16px] h-[16px] cursor-pointer"
-                                src="/images/Info.png"
-                                alt="Info Icon"
-                              />
-                            </div>
-                            <p className="text-[#3A3A3A] text-[14px] font-medium">
-                              ₹
-                              {
-                                selectedProduct.calculationData
-                                  .payment_breakdown.gst_amount
-                              }
-                            </p>
-                          </div>
-                          {selectedProduct.calculationData.payment_breakdown
-                            .home_delivery_amount > 0 && (
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-x-[4px]">
-                                <p className="text-[14px] text-[#3A3A3A]">
-                                  Home Delivery
+                          {(() => {
+                            // Invoice order: charges, discount, subtotal (taxable), GST,
+                            // then the refundable deposit. The discount comes off before GST.
+                            const pb = selectedProduct.calculationData.payment_breakdown;
+                            const code = pb.discount_amount > 0
+                              ? (appliedPromocode?.promocode ?? selectedProduct.calculationData.applied_coupon?.code ?? "")
+                              : "";
+                            const days = Number(pb.duration);
+                            const Row = ({ label, note, value, tone = "text-[#3A3A3A]" }) => (
+                              <div className="flex items-center justify-between">
+                                <p className={`text-[14px] ${tone}`}>
+                                  {label}
+                                  {note && <span className="ml-[6px] text-[12px] text-[#717171]">{note}</span>}
                                 </p>
-                                <img
-                                  className="w-[16px] h-[16px] cursor-pointer"
-                                  src="/images/Info.png"
-                                  alt="Info Icon"
-                                />
+                                <p className={`text-[14px] font-medium tabular-nums ${tone}`}>{value}</p>
                               </div>
-                              <p className="text-[#3A3A3A] text-[14px] font-medium">
-                                ₹
-                                {
-                                  selectedProduct.calculationData
-                                    .payment_breakdown.home_delivery_amount
-                                }
-                              </p>
-                            </div>
-                          )}
-                          {selectedProduct.calculationData.payment_breakdown
-                            .discount_amount > 0 && (
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-x-[4px]">
-                                <p className="text-[14px] text-[#1C840F]">
-                                  Discount
-                                </p>
-                                <img
-                                  className="w-[16px] h-[16px] cursor-pointer"
-                                  src="/images/Info.png"
-                                  alt="Info Icon"
-                                />
-                              </div>
-                              <p className="text-[#1C840F] text-[14px] font-medium">
-                                -₹
-                                {
-                                  selectedProduct.calculationData
-                                    .payment_breakdown.discount_amount
-                                }
-                              </p>
-                            </div>
-                          )}
+                            );
+                            return (
+                              <>
+                                <Row label={`Rental, ${days} ${days === 1 ? "day" : "days"}`} value={`₹${formattedAmount(pb.total_rental)}`} />
+                                {pb.home_delivery_amount > 0 && (
+                                  <Row label="Home delivery" value={`₹${formattedAmount(pb.home_delivery_amount)}`} />
+                                )}
+                                {showOnboardingFee && (
+                                  <Row label="Onboarding fee" note="per booking" value={`₹${formattedAmount(onboardingFee)}`} />
+                                )}
+                                {pb.discount_amount > 0 && (
+                                  <Row
+                                    label={code ? `Discount (${code})` : "Discount"}
+                                    value={`−₹${formattedAmount(pb.discount_amount)}`}
+                                    tone="text-[#1C840F]"
+                                  />
+                                )}
+                                <div className="my-[2px] border-t border-dashed border-[#e3e0e8]" />
+                                <Row label="Subtotal" value={`₹${formattedAmount(pb.subtotal)}`} />
+                                <Row label={`GST (${pb.gst_percentage}%)`} value={`₹${formattedAmount(pb.gst_amount)}`} />
+                                <Row label="Security deposit" note="refundable" value={`₹${formattedAmount(pb.security_deposit)}`} />
+                                {extraKmCharge != null && Number(extraKmCharge) > 0 && (
+                                  <div className="flex items-start justify-between">
+                                    <p className="text-[14px] text-[#3A3A3A]">Extra kilometres</p>
+                                    <p className="text-right text-[14px] font-medium text-[#3A3A3A]">
+                                      ₹{formattedAmount(extraKmCharge)}/km
+                                      <span className="block text-[12px] font-normal text-[#717171]">
+                                        {includedKmPerDay ? `beyond ${includedKmPerDay} km/day · ` : ""}billed on return
+                                      </span>
+                                    </p>
+                                  </div>
+                                )}
+                              </>
+                            );
+                          })()}
                           {renderExtraCharges()}
                         </>
                       ) : (
@@ -1626,7 +1541,7 @@ const Booking = () => {
                             <div className="flex items-center justify-between">
                               <div className="flex items-center gap-x-[4px]">
                                 <p className="text-[14px] text-[#1C840F]">
-                                  Promo Code ({appliedPromocode.promocode})
+                                  Discount ({appliedPromocode.promocode})
                                 </p>
                                 <img
                                   className="w-[16px] h-[16px] cursor-pointer"

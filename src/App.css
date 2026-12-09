@@ -355,3 +355,8 @@ input[type="range"]::-webkit-slider-runnable-track {
     radial-gradient(90% 28% at 80% 0%, rgba(244, 150, 102, 0.28) 0%, rgba(244, 150, 102, 0) 100%),
     linear-gradient(180deg, #1d1311 0%, #2a1915 42%, #3a221b 62%, #1e1412 84%, #140d0c 100%);
 }
+
+/* Offers drawer: discount ribbon with a notched bottom edge. */
+.offer-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 87.5% calc(100% - 8px), 75% 100%, 62.5% calc(100% - 8px), 50% 100%, 37.5% calc(100% - 8px), 25% 100%, 12.5% calc(100% - 8px), 0 100%);
+}
