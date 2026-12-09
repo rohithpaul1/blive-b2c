@@ -77,7 +77,6 @@ const Wallet = () => {
   const [showAll, setShowAll] = useState(false);
   const [openId, setOpenId] = useState(undefined); // undefined = newest row open
   const [challanId, setChallanId] = useState(null);
-  const [disputes, setDisputes] = useState({});
 
   // RC challans (demo until b2c/wallet:summary returns challan lines).
   const challans = useMemo(
@@ -298,7 +297,7 @@ const Wallet = () => {
                                 <span className="block truncate text-[15px] font-semibold">{transactionLabel[t.type] || t.note || "Wallet activity"}</span>
                                 <span className="mt-0.5 block text-[13px] text-[#5d5870]">
                                   {readableDate(t.createdAtMs)}
-                                  {t.challanId && (disputes[t.challanId] ? " · Dispute sent" : " · Tap to see proof")}
+                                  {t.challanId && " · Tap to see proof"}
                                 </span>
                               </span>
                               <span className={`text-[15px] font-semibold ${incoming && !hold ? "text-[#1f7a4a]" : "text-[#1b1530]"}`}>
@@ -403,8 +402,6 @@ const Wallet = () => {
       </main>
       <ChallanSheet
         challan={openChallan}
-        disputed={openChallan ? !!disputes[openChallan.id] : false}
-        onDispute={(id, d) => setDisputes((prev) => ({ ...prev, [id]: d }))}
         onClose={() => setChallanId(null)}
         onPayDue={(amt) => { setChallanId(null); topUp(amt); }}
       />
