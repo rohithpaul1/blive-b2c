@@ -97,7 +97,7 @@ const Navbar = ({ onSearchPage, expanded, onSearchTrigger, contained = false, si
             }`}
           >
             <img
-              className={contained ? "h-[44px] w-auto sm:h-[54px] md:h-[66px]" : "h-[34px] w-auto sm:h-[40px] md:h-[50px]"}
+              className={contained ? "h-[38px] w-auto sm:h-[44px] md:h-[50px]" : "h-[34px] w-auto sm:h-[40px] md:h-[50px]"}
               src="/images/BliveNxtLogo.svg"
               alt=""
             />
