@@ -10,7 +10,7 @@ export const RideSmarter = () => (
   <section className="home-ab-band">
     <div className="home-ab">
       <div>
-        <h2>
+        <h2 className="font-display">
           Ride smarter with <em>{c.brand}</em>
         </h2>
         <p className="lead">

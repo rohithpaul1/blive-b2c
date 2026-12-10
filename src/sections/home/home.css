@@ -1,23 +1,8 @@
-/* Homepage refresh (Dec 2026), ported from the Indore homepage prototype.
-   Scoped to the homepage (.home-a); the rest of the site keeps its type. */
+/* Homepage refresh (Dec 2026), ported from the Indore homepage prototype. Scoped to the homepage (.home-a). */
 
-/* ---- Brand type: Plus Jakarta Sans headings, Inter body ---- */
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url("/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); }
-
-.home-a :is(section, footer) :is(.font-display, h1, h2, h3) {
-  font-family: "Plus Jakarta Sans", Inter, "Helvetica Neue", Arial, sans-serif;
-  text-transform: none;
-  letter-spacing: -0.02em;
-}
-.home-a :is(section, footer) .font-display { font-weight: 800; }
-.home-a :is(section, footer) :is(h2, h3) { font-weight: 700; }
-.home-a #hero h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; }
-.home-a section h2 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; }
-.home-a #plans article h3 { font-size: 22px; letter-spacing: -0.02em; }
-.home-a #plans article .tabular-nums { letter-spacing: -0.03em; }
-.home-a footer .font-display { font-size: 40px; line-height: 0.95; }
+/* ---- Type: headings stay in the site's Barlow Condensed (.font-display, App.css) ---- */
+.home-a #hero h1 { font-size: clamp(44px, 6vw, 88px); line-height: 0.95; }
+.home-a section h2 { font-size: clamp(40px, 5vw, 60px); line-height: 0.95; }
 
 /* ---- Section rhythm ---- */
 .home-a :is(#plans, #scooter, #faq, .home-who, .home-steps) { padding-top: 48px; padding-bottom: 48px; }
@@ -66,7 +51,7 @@
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
-.home-a .home-ab h2 { margin: 0; font-size: clamp(36px, 5vw, 60px); line-height: 1; color: #0f0d16; letter-spacing: -0.03em; }
+.home-a .home-ab h2 { margin: 0; font-size: clamp(44px, 5.6vw, 72px); line-height: 0.95; color: #0f0d16; }
 .home-ab h2 em { font-style: normal; color: var(--accent); }
 .home-ab .lead { margin: 18px 0 0; font-size: 17px; line-height: 1.55; color: #4c4750; max-width: 460px; }
 .home-ab .cta {
@@ -87,10 +72,10 @@
   width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
   background: var(--accent); color: #fff; box-shadow: 0 10px 22px -8px var(--accent);
 }
-.home-a .home-ab .cd h3 { margin: 2px 0 0; font-size: 18px; line-height: 1.25; color: #1c1a22; letter-spacing: -0.01em; }
+.home-a .home-ab .cd h3 { margin: 2px 0 0; font-size: 18px; font-weight: 700; line-height: 1.25; color: #1c1a22; }
 .home-ab .cd p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #5d5760; }
 .home-ab .cd .no {
-  position: absolute; right: 14px; bottom: -14px; font: 800 76px/1 "Plus Jakarta Sans", Inter, sans-serif;
+  position: absolute; right: 14px; bottom: -14px; font: 800 80px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
   color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 16%, transparent); pointer-events: none;
 }
 @media (max-width: 860px) { .home-ab { grid-template-columns: minmax(0, 1fr); } .home-ab .cd:nth-child(n) { margin-left: 0; } }
@@ -133,8 +118,8 @@
 
 /* ---- Why EV rentals ---- */
 .home-bens { padding-top: 56px; padding-bottom: 56px; }
-.home-a .home-bens h2 { font-size: clamp(26px, 3vw, 36px); }
-.home-a .home-ben h3 { font-size: 23px; line-height: 1.15; min-height: 2.3em; }
+
+.home-a .home-ben h3 { font-size: clamp(28px, 2.4vw, 32px); line-height: 0.95; min-height: 1.9em; }
 .home-ben p { font-size: 15px; line-height: 1.5; min-height: 3em; }
 .home-ben-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 14px; padding: 0 22px; font-size: 14px; line-height: 1;
@@ -162,7 +147,7 @@
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
 }
 .home-who-ic { width: 40px; height: 40px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; }
-.home-a .home-who-card h3 { margin: 18px 0 0; font-size: 22px; line-height: 1.2; color: #1c1a22; }
+.home-a .home-who-card h3 { margin: 18px 0 0; font-size: 22px; font-weight: 700; line-height: 1.2; color: #1c1a22; }
 .home-who-card p.d { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #5d5760; }
 @media (max-width: 767px) {
   .home-who-grid { grid-template-columns: 1fr; }
@@ -202,7 +187,7 @@
 }
 
 /* ---- Testimonial ---- */
-.home-a .home-quote-bg h2 { font-size: clamp(34px, 4vw, 48px); line-height: 0.95; }
+.home-a .home-quote-bg h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 0.95; }
 
 /* ---- Scroll reveal ---- */
 html.home-anim .home-r { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
@@ -213,9 +198,10 @@ html.home-anim .home-steps ol.home-line-in::before { clip-path: inset(0 0 0 0); 
 
 /* ---- Phones ---- */
 @media (max-width: 767px) {
-  .home-a #hero h1 { font-size: clamp(28px, 8vw, 36px); line-height: 1; }
+  .home-a #hero h1 { font-size: clamp(40px, 11vw, 52px); }
   .home-hero-sub { font-size: 1.2rem; }
-  .home-a section h2 { font-size: clamp(24px, 6.8vw, 30px); line-height: 1.02; }
+  .home-a section h2 { font-size: clamp(32px, 9vw, 42px); }
+  .home-a .home-ab h2 { font-size: clamp(40px, 11vw, 52px); }
   #plans .home-plan img { height: 180px !important; margin: 8px 0 !important; }
   #plans .home-plan .tabular-nums { font-size: 44px !important; }
   #scooter figure img { width: 64% !important; }
