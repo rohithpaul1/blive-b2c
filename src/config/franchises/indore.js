@@ -26,16 +26,17 @@ export const indore = {
   heroImage: `${IMG}/indore-hero.webp`,
   // City tile shows the stadium and streets, not the sky.
   cityTilePosition: "center 85%",
-  // Benefit tiles: the EV tile shows the three-colour line-up, the maintenance tile the white scooter.
+  // Benefit cards: "Rent on your terms" shows the three-colour line-up; the EMI and maintenance cards the white scooter.
   benefits: nxtBenefits.map((b) =>
-    b.icon === "ev" ? { ...b, photo: "model", image: `${IMG}/hs-fleet.webp` } : b.icon === "maintenance" ? { ...b, image: `${IMG}/hs-white.webp` } : b
+    b.icon === "flexible" ? { ...b, photo: "model", image: `${IMG}/hs-fleet.webp` } : b.photo === "model" ? { ...b, image: `${IMG}/hs-white.webp` } : b
   ),
   // Road photo, kept for the testimonial fallback only.
   tileImage: `${IMG}/hs-scooter.webp`,
   // The road photo is too small to run full width, so the testimonial band uses an accent glow.
   quoteImage: null,
   seo: { title: "BLive NXT Indore | Electric scooter rentals" },
-  brand: "BLive NXT",
+  // Customer-facing name on the homepage (Dec 2026 homepage refresh).
+  brand: "NXT EV Rental",
   // Header shows BLive NXT × Evision; the city moves to the hero eyebrow; partner band above the footer.
   brandMode: "cobrand",
   franchiseName: "Evision Mobility",
@@ -56,7 +57,8 @@ export const indore = {
   navPhone: "+91 90000 00002",
   businessEmail: "contact@blive.co.in",
   businessEmailHref: "mailto:contact@blive.co.in?subject=Business%20enquiry%20(Indore)",
-  headline: "India's cleanest city goes electric.",
+  headline: "Premium Electric Rides. Pocket-Friendly Prices.",
+  heroSub: `Indore's Destination for Hassle-Free EV Rentals`,
   stats: [
     { value: "New", label: "in Indore" },
     { value: "24/7", label: "support" },
@@ -196,8 +198,8 @@ export const indore = {
     },
   ],
   steps: [
-    { title: "Pick your dates", body: "Choose pickup and return times that suit your day, down to the half hour." },
-    { title: "Choose your plan", body: "Ride by the day, save 10% by the week, or subscribe and save 50%." },
+    { title: "Pick your dates", body: "Choose your pickup and return date and time." },
+    { title: "Choose your plan", body: "Choose the plan that suits your needs. The longer you rent, the less you pay." },
     { title: "Pay in a minute", body: "One secure online payment and your scooter is held for you." },
     { title: "Get verified online", body: "Upload your licence and Aadhaar from your phone. No paperwork at the hub." },
     { title: "Grab the keys and go", body: "Pick up a ready-to-ride Esprinto HS at the Vijay Nagar hub and head out." },

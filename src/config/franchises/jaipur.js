@@ -23,7 +23,8 @@ export const jaipur = {
   // The floorboard close-up is too soft to run full width behind the quote: use the accent glow.
   quoteImage: null,
   seo: { title: "BLive NXT Jaipur | Electric scooter rentals" },
-  brand: "BLive NXT",
+  // Customer-facing name on the homepage (Dec 2026 homepage refresh).
+  brand: "NXT EV Rental",
   franchiseName: "Pink City EV Rentals",
   city: "Jaipur",
   hubAddress: "Shop 12, MI Road, near Panch Batti, Jaipur 302001",
@@ -35,7 +36,8 @@ export const jaipur = {
   // Business rentals are handled by contact for now (no self-serve business flow).
   businessEmail: "contact@blive.co.in",
   businessEmailHref: "mailto:contact@blive.co.in?subject=Business%20enquiry",
-  headline: "Skip the petrol pump. Ride electric in Jaipur.",
+  headline: "Premium Electric Rides. Pocket-Friendly Prices.",
+  heroSub: `Jaipur's Destination for Hassle-Free EV Rentals`,
   stats: [
     { value: "12,000+", label: "rides" },
     { value: "3,500+", label: "riders" },
@@ -155,8 +157,8 @@ export const jaipur = {
     },
   ],
   steps: [
-    { title: "Pick your dates", body: "Choose pickup and return times that suit your day, down to the half hour." },
-    { title: "Choose your plan", body: "Ride by the day, save 10% by the week, or subscribe and save 50%." },
+    { title: "Pick your dates", body: "Choose your pickup and return date and time." },
+    { title: "Choose your plan", body: "Choose the plan that suits your needs. The longer you rent, the less you pay." },
     { title: "Pay in a minute", body: "One secure online payment and your scooter is held for you." },
     { title: "Get verified online", body: "Upload your licence and Aadhaar from your phone. No paperwork at the hub." },
     { title: "Grab the keys and go", body: "Pick up a ready-to-ride NDuro at the hub and head out." },

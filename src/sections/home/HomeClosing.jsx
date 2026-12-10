@@ -1,26 +1,43 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { CalendarDays } from "lucide-react";
+import { scrollToSearch } from "./scrollToSearch";
 import { franchiseHome as c } from "../../config/franchiseHome";
 import TermsAndConditionsModal from "../../components/TermsAndConditionsModal";
 import PrivacyPolicyModal from "../../components/PrivacyPolicyModal";
 
 export const RiderQuote = () => (
-  <section className="home-quote-bg px-[clamp(16px,5vw,80px)] py-[88px] text-white md:py-[120px]">
+  <section className="home-quote-bg px-[clamp(16px,5vw,80px)] text-white">
     <div className="mx-auto max-w-[1000px] text-center">
+      <h2 className="font-display m-0 mb-[32px]">What our riders say about us</h2>
       <blockquote className="m-0 text-[clamp(22px,3vw,40px)] font-medium leading-[1.3]">"{c.quote.text}"</blockquote>
       <p className="m-0 mt-6 text-[16px] font-bold">
         {c.quote.name} <span className="font-medium text-[#d6d2df]">· {c.quote.meta}</span>
       </p>
+      <a
+        href="#hero-search"
+        onClick={scrollToSearch}
+        className="mt-8 inline-flex min-h-12 items-center rounded-full border-2 border-white px-[26px] text-[15px] font-bold text-white hover:bg-white hover:text-[#0f0d16]"
+      >
+        Book your ride
+      </a>
     </div>
   </section>
 );
 
 export const HomeFaq = () => (
-  <section id="faq" className="px-[clamp(16px,5vw,80px)] py-[64px] md:py-[88px]">
+  <section id="faq" className="px-[clamp(16px,5vw,80px)]">
     <div className="mx-auto flex max-w-[1180px] flex-wrap gap-12">
-      <h2 className="font-display m-0 flex-[1_1_300px] text-[clamp(40px,5vw,60px)] leading-[0.95] text-[#0f0d16]">
-        Questions riders ask
-      </h2>
+      <div className="flex-[1_1_300px]">
+        <h2 className="font-display m-0 text-[#0f0d16]">Questions riders ask</h2>
+        <p className="m-0 mt-4 text-[16px] text-[#4c4750]">Still have a question? Our team is happy to help.</p>
+        <a
+          href={`tel:${(c.navPhone || c.supportPhone).replace(/[^\d+]/g, "")}`}
+          className="mt-6 inline-flex min-h-12 items-center rounded-[14px] bg-[var(--accent)] px-6 text-[16px] font-bold text-white hover:bg-[var(--accent-hover)] hover:text-white"
+        >
+          Contact us
+        </a>
+      </div>
       <div className="flex-[2_1_560px] border-t border-[#e3e0e8] max-md:basis-full">
         {c.faqs.map((f) => (
           <details key={f.q} className="home-faq border-b border-[#e3e0e8] py-5">
@@ -50,11 +67,21 @@ export const PartnerBand = () => {
             {c.franchiseTagline ? ` ${c.franchiseTagline}` : ""}
           </p>
         </div>
-        {c.partnerUrl && (
-          <a href={c.partnerUrl} target="_blank" rel="noreferrer" className="text-[14px] font-bold text-[var(--accent)]">
-            About {c.franchiseName.split(" ")[0]}
+        <div className="flex flex-wrap items-center gap-5">
+          {c.partnerUrl && (
+            <a href={c.partnerUrl} target="_blank" rel="noreferrer" className="text-[14px] font-bold text-[var(--accent)]">
+              About {c.franchiseName.split(" ")[0]}
+            </a>
+          )}
+          <a
+            href="#hero-search"
+            onClick={scrollToSearch}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1c1a22] px-[18px] text-[13px] font-bold text-white hover:bg-[#2a2538] hover:text-white"
+          >
+            <CalendarDays size={16} aria-hidden="true" />
+            Book Now
           </a>
-        )}
+        </div>
       </div>
     </section>
   );
@@ -72,7 +99,7 @@ export const HomeFooter = () => {
         <div className="max-w-[360px]">
           <p className="font-display m-0 text-[40px] leading-[0.95] text-white">Ride electric. Pay less.</p>
           <p className="m-0 mt-3.5 text-[14px] leading-normal">
-            {c.brand} {c.franchiseName}. {c.hubAddress}.
+            {c.brand}, {c.franchiseName}. {c.hubAddress}.
           </p>
           {c.franchiseLogoOnDark && c.brandMode !== "cobrand" && (
             <p className="m-0 mt-[22px] flex items-center gap-3 text-[12px] text-[#9a95a6]">
@@ -85,7 +112,7 @@ export const HomeFooter = () => {
           <div className="flex flex-col gap-2.5">
             <span className="text-[14px] font-bold text-white">Rent</span>
             <a href="#plans" className={link}>Daily and weekly</a>
-            <a href="#plans" className={link}>Subscription</a>
+            <a href="#plans" className={link}>Subscription*</a>
             <a href={c.businessEmailHref} className={link}>Business enquiries</a>
           </div>
           <div className="flex flex-col gap-2.5">

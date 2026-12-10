@@ -1,9 +1,12 @@
 import Navbar from "../sections/Navbar";
 import HomeHero from "../sections/home/HomeHero";
-import PlanCards, { SubscribeBand } from "../sections/home/PlanCards";
+import PlanCards from "../sections/home/PlanCards";
+import { RideSmarter, RiderTypes } from "../sections/home/HomeAbout";
+import { useHomeMotion } from "../sections/home/useHomeMotion";
+import "../sections/home/home.css";
 import { ScooterSpotlight, BenefitTiles, HomeSteps } from "../sections/home/ScooterSpotlight";
 import { RiderQuote, HomeFaq, PartnerBand, HomeFooter } from "../sections/home/HomeClosing";
-import { useEffect, useContext } from "react";
+import { useEffect, useContext, useRef } from "react";
 import { ProductContext } from "../contexts/ProductContext";
 import { UserContext } from "../contexts/UserContext";
 
@@ -11,6 +14,8 @@ import { UserContext } from "../contexts/UserContext";
 const Home = () => {
     const { setSelectedProduct } = useContext(ProductContext);
     const { fetchNotificationsCount, isAuthenticated } = useContext(UserContext);
+    const rootRef = useRef(null);
+    useHomeMotion(rootRef);
 
     useEffect(() => {
         sessionStorage.removeItem('selectedProduct');
@@ -25,13 +30,14 @@ const Home = () => {
     }, [isAuthenticated, fetchNotificationsCount]);
 
     return (
-        <div className="home-a w-full overflow-x-hidden overflow-y-auto bg-white text-[#1c1a22]">
+        <div ref={rootRef} className="home-a w-full overflow-x-hidden overflow-y-auto bg-white text-[#1c1a22]">
             <Navbar contained />
             <HomeHero />
-            <SubscribeBand />
+            <RideSmarter />
             <PlanCards />
             <ScooterSpotlight />
             <BenefitTiles />
+            <RiderTypes />
             <HomeSteps />
             <RiderQuote />
             <HomeFaq />

@@ -14,7 +14,7 @@ export const SubscribeBand = () => (
 
 const PlanCard = ({ plan }) => (
   <article
-    className={`home-spot relative flex flex-col overflow-hidden rounded-[20px] text-white ${
+    className={`home-spot home-plan relative flex flex-col overflow-hidden rounded-[20px] text-white ${
       plan.best ? "shadow-[0_0_0_3px_var(--accent)]" : ""
     }`}
   >
@@ -26,7 +26,9 @@ const PlanCard = ({ plan }) => (
       </span>
     )}
     <div className="px-6 pt-6">
-      <h3 className={`font-display m-0 text-[24px] leading-none tracking-[0.02em] ${plan.best ? "pr-[104px]" : ""}`}>{plan.name}</h3>
+      <h3 className={`font-display m-0 text-[24px] leading-none tracking-[0.02em] ${plan.best ? "pr-[104px]" : ""}`}>{plan.name}
+        {plan.id === "monthly" && "*"}
+      </h3>
       <p className={`m-0 mt-0.5 text-[14px] text-[#d6d2df] ${plan.best ? "pr-[104px]" : ""}`}>
         {c.model.name} · {plan.sub}
       </p>
@@ -73,10 +75,10 @@ const PlanCard = ({ plan }) => (
 const PlanCards = () => (
   <section id="plans" className="bg-[#f1f0f4] px-[clamp(16px,5vw,80px)] py-[64px] md:py-[88px]">
     <div className="mx-auto max-w-[1180px]">
-      <h2 className="font-display m-0 text-[clamp(40px,5vw,60px)] leading-[0.95] text-[#0f0d16]">
-        Ride for a day, a week or a month.
+      <h2 className="font-display m-0 text-[#0f0d16]">
+        Flexible plans that fit your schedule.
       </h2>
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="home-plans-grid mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
         {c.plans.map((p) => (
           <PlanCard key={p.id} plan={p} />
         ))}

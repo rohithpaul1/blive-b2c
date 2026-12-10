@@ -40,6 +40,18 @@ const NavPhone = () => {
   );
 };
 
+// Co-branded sites: the franchise logo closes the header row, after the account controls.
+const PartnerMark = () => {
+  if (franchiseHome.brandMode !== "cobrand" || !franchiseHome.franchiseLogo) return null;
+  return (
+    <img
+      src={franchiseHome.franchiseLogo}
+      alt={franchiseHome.franchiseName}
+      className="ml-1 h-[14px] w-auto shrink-0 sm:h-[17px] md:h-[20px]"
+    />
+  );
+};
+
 const Navbar = ({ onSearchPage, expanded, onSearchTrigger, contained = false, singleHub = false }) => {
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
 
@@ -74,23 +86,22 @@ const Navbar = ({ onSearchPage, expanded, onSearchTrigger, contained = false, si
               : "flex justify-between"
           }`}
         >
-          {/* Co-branded lockup: BLive NXT mark | city wordmark over the franchise name. */}
+          {/* BLive NXT mark; single-brand sites add the city wordmark over the franchise name.
+              Co-branded sites show the franchise logo at the end of the row instead (PartnerMark). */}
           <button
             type="button"
             onClick={() => navigate(isBusinessWebsite ? "/business" : "/home")}
-            aria-label={isBusinessWebsite ? "b:live NXT home" : franchiseHome.brandMode === "cobrand" ? `b:live NXT and ${franchiseHome.franchiseName} ${franchiseHome.city} home` : `b:live NXT ${franchiseHome.city} home`}
+            aria-label={isBusinessWebsite ? "b:live NXT home" : franchiseHome.brandMode === "cobrand" ? `${franchiseHome.brand} and ${franchiseHome.franchiseName} ${franchiseHome.city} home` : `b:live NXT ${franchiseHome.city} home`}
             className={`flex shrink-0 items-center gap-[10px] md:gap-[14px] ${
               onSearchPage ? "col-start-1 row-start-1 max-md:hidden" : ""
             }`}
           >
-            <img className="h-[34px] w-auto sm:h-[40px] md:h-[50px]" src="/images/BliveNxtLogo.svg" alt="" />
-            {!isBusinessWebsite && franchiseHome.brandMode === "cobrand" && franchiseHome.franchiseLogo ? (
-              // Co-branded lockup: BLive NXT × franchise logo, equal billing. The city moves to the hero.
-              <>
-                <span aria-hidden="true" className="text-[16px] font-light text-[#b5b0bd] md:text-[20px]">×</span>
-                <img src={franchiseHome.franchiseLogo} alt={franchiseHome.franchiseName} className="h-[17px] w-auto sm:h-[22px] md:h-[30px]" />
-              </>
-            ) : !isBusinessWebsite && (
+            <img
+              className={contained ? "h-[44px] w-auto sm:h-[54px] md:h-[66px]" : "h-[34px] w-auto sm:h-[40px] md:h-[50px]"}
+              src="/images/BliveNxtLogo.svg"
+              alt=""
+            />
+            {isBusinessWebsite || franchiseHome.brandMode === "cobrand" ? null : (
               <>
                 <span aria-hidden="true" className="h-[30px] w-px bg-[#e2d3ce] md:h-[38px]" />
                 <span className="flex flex-col items-start leading-none">
@@ -285,6 +296,7 @@ const Navbar = ({ onSearchPage, expanded, onSearchTrigger, contained = false, si
                   showProfileDropdown={showProfileDropdown}
                 />
               </div>
+              <PartnerMark />
             </div>
           ) : (
             <div className={`flex items-center gap-2 ${onSearchPage ? "col-start-3 row-start-1 justify-self-end max-md:hidden" : ""}`}>
@@ -295,6 +307,7 @@ const Navbar = ({ onSearchPage, expanded, onSearchTrigger, contained = false, si
               >
                 Login or Signup
               </button>
+              <PartnerMark />
             </div>
           )}
         </div>
