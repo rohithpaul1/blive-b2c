@@ -131,9 +131,9 @@ export const BenefitTiles = () => {
   const tiles = (c.benefits ?? nxtBenefits).filter((b) => b.photo);
   return (
     <section className="home-bens px-[clamp(16px,5vw,80px)]">
-      <div className="mx-auto mb-6 max-w-[1180px]">
+      <div className="mx-auto mb-10 max-w-[1180px]">
         <h2 className="font-display m-0 text-[#0f0d16]">Why EV rentals make sense</h2>
-        <p className="m-0 mt-2 text-[15px] text-[#4c4750]">No fuel bills, no EMIs and no long commitments. Just ride.</p>
+        <p className="m-0 mt-4 text-[17px] text-[#4c4750]">No fuel bills, no EMIs and no long commitments. Just ride.</p>
       </div>
       <div
         className="mx-auto grid max-w-[1180px] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[repeat(var(--n),minmax(0,1fr))]"

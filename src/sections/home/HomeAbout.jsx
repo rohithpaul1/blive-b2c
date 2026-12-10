@@ -29,7 +29,7 @@ export const RideSmarter = () => (
                 <Icon size={24} aria-hidden="true" />
               </span>
               <div>
-                <h3>{r.title}</h3>
+                <h3 className="font-display">{r.title}</h3>
                 <p>{r.body}</p>
               </div>
               <span className="no" aria-hidden="true">
@@ -61,11 +61,7 @@ export const RiderTypes = () => (
                 </span>
                 {r.tag}
               </p>
-              <h3>
-                {r.title[0]}
-                <br />
-                {r.title[1]}
-              </h3>
+              <h3 className="font-display">{r.title.join(" ")}</h3>
               <p className="d">{r.body}</p>
             </div>
           );
