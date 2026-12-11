@@ -3,8 +3,8 @@
 /* ---- Type: headings stay in the site's Barlow Condensed (.font-display, App.css) ---- */
 /* App.css sets Inter on every element, so text nested in a heading (span, em) must inherit. */
 .home-a .font-display * { font-family: inherit; }
-.home-a #hero h1 { font-size: clamp(44px, 6vw, 88px); line-height: 0.95; }
-.home-a section h2 { font-size: clamp(40px, 5vw, 60px); line-height: 0.95; }
+.home-a #hero h1 { font-size: clamp(44px, 5.2vw, 76px); line-height: 0.95; }
+.home-a section h2 { font-size: clamp(36px, 4.2vw, 52px); line-height: 0.95; }
 
 /* ---- Section rhythm ---- */
 .home-a :is(#plans, #scooter, #faq, .home-who, .home-steps) { padding-top: 48px; padding-bottom: 48px; }
@@ -25,8 +25,8 @@
     radial-gradient(45% 55% at 10% 100%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
     linear-gradient(135deg, #0f0d16, #1c1a26 60%, #0f0d16);
 }
-.home-hero-sub { font-size: 1.375rem; line-height: 1.35; font-weight: 600; color: #fff; letter-spacing: 0.01em; }
-@media (min-width: 768px) { .home-hero-sub { font-size: 1.75rem; } }
+.home-hero-sub { font-size: 18px; line-height: 1.4; font-weight: 500; color: #e1dde8; }
+@media (min-width: 768px) { .home-hero-sub { font-size: 20px; } }
 
 /* ---- Buttons and cards: small lift on hover ---- */
 .home-a :is(a, button):is([class*="rounded-full"], [class*="rounded-[14px]"]) { transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease; }
@@ -74,7 +74,7 @@
   width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
   background: var(--accent); color: #fff; box-shadow: 0 10px 22px -8px var(--accent);
 }
-.home-a .home-ab .cd h3 { margin: 4px 0 0; font-size: 24px; line-height: 1; color: #1c1a22; }
+.home-a .home-ab .cd h3 { margin: 4px 0 0; font-size: 22px; line-height: 1; color: #1c1a22; }
 .home-ab .cd p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: #5d5760; }
 .home-ab .cd .no {
   position: absolute; right: 14px; bottom: -14px; font: 800 80px/1 "Barlow Condensed", "Arial Narrow", sans-serif;
@@ -121,7 +121,7 @@
 /* ---- Why EV rentals ---- */
 .home-bens { padding-top: 56px; padding-bottom: 56px; }
 
-.home-a .home-ben h3 { font-size: clamp(28px, 2.4vw, 32px); line-height: 0.95; min-height: 1.9em; }
+.home-a .home-ben h3 { font-size: 28px; line-height: 0.95; min-height: 1.9em; }
 .home-ben p { font-size: 15px; line-height: 1.5; min-height: 3em; }
 .home-ben-btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 42px; margin-top: 14px; padding: 0 22px; font-size: 14px; line-height: 1;
@@ -150,7 +150,7 @@
 }
 .home-who-ic { width: 28px; height: 28px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; }
 .home-who-ic svg { width: 15px; height: 15px; }
-.home-a .home-who-card h3 { margin: 14px 0 0; font-size: 28px; line-height: 1; color: #1c1a22; }
+.home-a .home-who-card h3 { margin: 14px 0 0; font-size: 26px; line-height: 1; color: #1c1a22; }
 .home-who-card p.d { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #5d5760; }
 @media (max-width: 767px) {
   .home-who-grid { grid-template-columns: 1fr; }
@@ -190,7 +190,7 @@
 }
 
 /* ---- Testimonial ---- */
-.home-a .home-quote-bg h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 0.95; }
+.home-a .home-quote-bg h2 { font-size: clamp(32px, 3.4vw, 44px); line-height: 0.95; }
 
 /* ---- Scroll reveal ---- */
 html.home-anim .home-r { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0ms); }
@@ -201,9 +201,9 @@ html.home-anim .home-steps ol.home-line-in::before { clip-path: inset(0 0 0 0); 
 
 /* ---- Phones ---- */
 @media (max-width: 767px) {
-  .home-a #hero h1 { font-size: clamp(40px, 11vw, 52px); }
-  .home-hero-sub { font-size: 1.2rem; }
-  .home-a section h2 { font-size: clamp(32px, 9vw, 42px); }
+  .home-a #hero h1 { font-size: clamp(38px, 10.5vw, 48px); }
+  .home-hero-sub { font-size: 17px; }
+  .home-a section h2 { font-size: clamp(30px, 8.6vw, 38px); }
   #plans .home-plan img { height: 180px !important; margin: 8px 0 !important; }
   #plans .home-plan .tabular-nums { font-size: 44px !important; }
   #scooter figure img { width: 64% !important; }

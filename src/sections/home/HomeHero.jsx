@@ -10,7 +10,7 @@ const HomeHero = () => (
   >
     <div className="mx-auto max-w-[1180px]">
       <h1 className="font-display m-0 max-w-[900px]">{c.headline}</h1>
-      {c.heroSub && <p className="home-hero-sub m-0 mt-4">{c.heroSub}</p>}
+      {c.heroSub && <p className="home-hero-sub m-0 mt-3">{c.heroSub}</p>}
     </div>
     <div id="hero-search" className="relative mx-auto mt-8 max-w-[1180px] md:mt-12">
       <SearchBar singleHub />

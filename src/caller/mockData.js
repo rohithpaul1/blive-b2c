@@ -229,6 +229,7 @@ function calcPricing(body = {}) {
       minimum_wallet_balance,
       wallet_available,
       required_opening_balance,
+      wallet_funding: opening_wallet_top_up,
       final_amount,
       opening_wallet_balance: required_opening_balance,
       opening_wallet_available: wallet_available,
